@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Crimson Eats Ordering System</title>
+      <style>
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            background: linear-gradient(to right, #ffffff, #cccccc);
+        }
+        .container{
+            background: #fff;
+            padding: 30px;
+            padding-top: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 500px;
+            max-width: 90%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 20px;
+        }
+        .header{
+            width: 100%;
+            background: linear-gradient(to right, #b93838, #631212);
+            color: white;
+            padding: 30px 0;
+            padding-bottom: 15px;
+            margin: 0;
+            border-radius: 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1{
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 40px;
+            letter-spacing: 5px;
+        }
+        h3{
+            color: #af3535;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            align-self: flex-start;
+        }
+        .menu,.details{
+            width: 100%;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label{
+            display: block;
+            margin: 8px 0;
+        }
+        input[type="text"]{
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .menu label{
+            display: flex;
+            gap: 10px;
+            padding: 6px 0;
+            text-align: left;
+            font-size: 18px;
+        }
+        .menu input[type="checkbox"]{
+            margin: 0;
+            flex: 0 0 auto;
+            appearance: auto;
+            margin: 5px;
+        }
+        button{
+            width: 100%;
+            padding: 12px;
+            background: #ae2727;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover{
+            background: #912121;
+        }
+        #order_output1,#order_output2,#order_output3,#show {
+            background: #ecf0f1;
+            padding: 8px;
+            margin-top: 4px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            text-align: left;
+            width: 100%;
+        }
+        </style>
+</head>
+<body>
+    <div class="header">
+        <i class="fas fa-utensils fa-2x" style="color: rgb(255, 255, 255);"></i> <br> <br>
+        <h1 class="fas" style="font-weight: bold;">CRIMSON EATS</h1>
+        <p>Since 2025</p>
+    </div>
+    <div class="container">
+        <div class="menu">
+            <h3>Menu:</h3>
+            <label><input type="checkbox" id="item1" value=119.99>Spaghetti Bolognese<br></label>
+            <label><input type="checkbox" id="item2" value=49.99>Strawberry Donut<br></label>
+            <label><input type="checkbox" id="item3" value=79.99>Chili Hotdog<br></label>
+            <label><input type="checkbox" id="item4" value=99.99>Strawberry Shake<br></label>
+            <label><input type="checkbox" id="item5" value=20>Sparkling Water<br></label>
+        </div>
+        <div class="details">
+            <h3>Customer Details:</h3>
+            <input type="text" id="customer" placeholder="Customer Name"><br>
+            <input type="text" id="address" placeholder="Address"><br>
+            <input type="text" id="contact_number" placeholder="Contact Number"><br>
+        </div>
+        <button type="submit" py-click="create_order" onclick="order()">Place Order</button><br>
+        <div id="order_output1"></div>
+        <div id="order_output2"></div>
+        <div id="order_output3"></div>
+        <div id="show"></div>
+    </div>
+    <script type="py" src="main.py"></script>
+</body>
+</html>
